@@ -146,7 +146,8 @@
     color: #555;
     font-size: 0.97rem;
   }
-  .form-row input[type="text"] {
+  .form-row input[type="text"],
+  .form-row textarea {
     padding: 6px;
     font-size: 0.97rem;
     border: 1px solid #ccc;
@@ -215,6 +216,13 @@
     }
     .left-content h2 {
       display: none;
+    }
+    /* Keep all 4 labels on one A4 sheet */
+    .label-box h3 {
+      margin: 0 0 4px !important;
+    }
+    .label-box p {
+      margin: 0 !important;
     }
     .spacer {
       display: none;
@@ -326,7 +334,12 @@
           </div>
           <div class="form-row">
             <label for="l1from">From (Sender's Details)</label>
-            <input type="text" id="l1from" placeholder="Sender Name, Address, Mobile" value="Nirja Creative Corner, A410 Randhir Vihar CHS, TP Road Bhandup (W) Mumbai – 400078, Mobile: 8898323336" />
+            <textarea id="l1from" rows="6" placeholder="Sender Name, Address, Mobile">Nirja Creative Corner
+Flat No. 401, Swami Chhaya,
+Nachane Road, Ratnagiri,
+Maharashtra, India.
+PIN code: 415612
+Mobile: 8898323336</textarea>
           </div>
         </div>
 
@@ -347,7 +360,12 @@
           </div>
           <div class="form-row">
             <label for="l2from">From (Sender's Details)</label>
-            <input type="text" id="l2from" placeholder="Sender Name, Address, Mobile" value="Nirja Creative Corner, A410 Randhir Vihar CHS, TP Road Bhandup (W) Mumbai – 400078, Mobile: 8898323336" />
+            <textarea id="l2from" rows="6" placeholder="Sender Name, Address, Mobile">Nirja Creative Corner
+Flat No. 401, Swami Chhaya,
+Nachane Road, Ratnagiri,
+Maharashtra, India.
+PIN code: 415612
+Mobile: 8898323336</textarea>
           </div>
         </div>
 
@@ -368,7 +386,12 @@
           </div>
           <div class="form-row">
             <label for="l3from">From (Sender's Details)</label>
-            <input type="text" id="l3from" placeholder="Sender Name, Address, Mobile" value="Nirja Creative Corner, A410 Randhir Vihar CHS, TP Road Bhandup (W) Mumbai – 400078, Mobile: 8898323336" />
+            <textarea id="l3from" rows="6" placeholder="Sender Name, Address, Mobile">Nirja Creative Corner
+Flat No. 401, Swami Chhaya,
+Nachane Road, Ratnagiri,
+Maharashtra, India.
+PIN code: 415612
+Mobile: 8898323336</textarea>
           </div>
         </div>
 
@@ -389,7 +412,12 @@
           </div>
           <div class="form-row">
             <label for="l4from">From (Sender's Details)</label>
-            <input type="text" id="l4from" placeholder="Sender Name, Address, Mobile" value="Nirja Creative Corner, A410 Randhir Vihar CHS, TP Road Bhandup (W) Mumbai – 400078, Mobile: 8898323336" />
+            <textarea id="l4from" rows="6" placeholder="Sender Name, Address, Mobile">Nirja Creative Corner
+Flat No. 401, Swami Chhaya,
+Nachane Road, Ratnagiri,
+Maharashtra, India.
+PIN code: 415612
+Mobile: 8898323336</textarea>
           </div>
         </div>
 
@@ -438,7 +466,8 @@
         return text;
       }
       function buildFrom(from) {
-        // Allow comma or line breaks
+        // One line per typed line; a single-line entry is split at commas
+        if (from.includes('\n')) return from.trim().replace(/\r?\n/g, '<br/>');
         return from.replace(/, /g, '<br/>').replace(/,/g, '<br/>');
       }
 
