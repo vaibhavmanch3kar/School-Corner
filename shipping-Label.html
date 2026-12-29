@@ -1,480 +1,541 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nirja Creative Corner - Courier Labels (All 4 on One Page)</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shipping Labels - Nirja Creative Corner</title>
+  <link rel="icon" href="assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap">
   <style>
-    /*****************************************************************
-      FONT + RESET
-    *****************************************************************/
-    @font-face {
-      font-family: 'Courier New';
-      src: url('ScienceGothic.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
+    :root {
+      --maroon: #800000;
+      --gold: #ff9933;
+      --cream: #fdf5e6;
+      --line: #dccfb8;
+      --ink: #2b2220;
+      --muted: #6d5f59;
+      --sans: "Mukta", "Nirmala UI", "Noto Sans Devanagari", "Segoe UI", Arial, sans-serif;
     }
 
-    @page {
-      size: A4 landscape;
-      margin: 10mm; /* You can adjust if needed */
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: "Courier New", sans-serif;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      margin: 0;
-      background-color: #fff;
+      font: 400 16px/1.45 var(--sans);
+      color: var(--ink);
+      background: var(--cream);
     }
 
-    /********* HEADER (Hidden on Print) *********/
-    .header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 60px;
-      background-color: #333;
-      color: #fff;
+    button, input, textarea { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+    /* ---------- Screen: top bar ---------- */
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
       display: flex;
       align-items: center;
-      padding: 0 20px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-      z-index: 1000;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding: 10px 24px;
+      background: #fff;
+      border-bottom: 3px solid var(--maroon);
     }
-    .header img {
-      height: 32px;
-      margin-right: 10px;
+    .bar h1 {
+      font: 700 1.4rem/1.2 "Playfair Display", Georgia, serif;
+      color: var(--maroon);
     }
-    .header h1 {
-      font-size: 1.2rem;
-      font-weight: normal;
-    }
+    .bar .status { color: var(--muted); margin-right: auto; }
 
-    /********* CONTENT WRAP *********/
-    .content-wrap {
-      padding-top: 70px; /* space for fixed header */
-      padding-left: 15px;
-      padding-right: 15px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .main-container {
-      display: flex;
-      gap: 20px;
-    }
-
-    /********* LEFT: LABEL PREVIEW *********/
-    .left-content {
-      flex: 1;
-      border: 1px solid #444;
-      border-radius: 5px;
-      padding: 15px;
-      min-width: 400px;
-    }
-
-    .left-content h2 {
-      font-size: 1.2rem;
-      margin-bottom: 10px;
-      color: #333;
-    }
-
-    .labels-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .label-box {
-      border: 2px solid #000;
-      border-radius: 8px;
-      background-color: #f9f9f9;
-      /* Increased default label font and line-height */
-      font-size: 1.1rem;
-      line-height: 1.5;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      /* Increased min-height and padding */
-      min-height: 240px;
-      padding: 18px;
-      box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.1);
-    }
-
-    .label-box h3 {
-      font-weight: bold;
-      text-transform: uppercase;
-      padding-bottom: 5px;
-      font-size: 1.1rem;
-      margin-bottom: 10px;
-      border-bottom: 2px solid #000;
-    }
-
-    .to-box, .from-box {
-      padding: 10px;
-      border-radius: 5px;
-      margin-bottom: 10px;
-      border: 2px solid #000;
-    }
-    .to-box {
-      background-color: #e3f2fd;
-      border-color: #007BFF;
-    }
-    .from-box {
-      background-color: #fff3cd;
-      border-color: #FF5733;
-      text-align: right;
-    }
-    .spacer {
-      flex: 1;
-    }
-
-    /********* RIGHT: FORM (Not Printed) *********/
-    .right-content {
-      width: 360px;
-      min-width: 300px;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-      padding: 15px;
-      background: #f9f9f9;
-      height: fit-content;
-    }
-    .right-content h2 {
-      font-size: 1.2rem;
-      margin-bottom: 10px;
-      color: #333;
-    }
-    .label-block {
-      margin-bottom: 10px;
-    }
-    .label-block h3 {
-      font-size: 1.1rem;
-      margin-bottom: 5px;
-      color: #444;
-      border-bottom: 1px solid #ddd;
-      padding-bottom: 5px;
-    }
-    .form-row {
-      display: flex;
-      flex-direction: column;
-      margin-bottom: 8px;
-    }
-    .form-row label {
-      font-weight: bold;
-      margin-bottom: 3px;
-      color: #555;
-      font-size: 1rem;
-    }
-    .form-row input[type="text"] {
-      padding: 8px;
-      font-size: 1rem;
-      border: 1px solid #ccc;
-      border-radius: 3px;
-    }
-
-    .btn-row {
-      margin-top: 10px;
-    }
     .btn {
-      display: inline-block;
-      background-color: #333;
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      margin-right: 10px;
-      font-size: 1rem;
-      border-radius: 3px;
+      padding: 8px 18px;
+      border: 1px solid var(--maroon);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--maroon);
+      font-weight: 600;
       cursor: pointer;
-      text-decoration: none;
     }
-    .btn:hover {
-      background-color: #555;
-    }
-
-    /********* PRINT OVERRIDES *********/
-    @media print {
-
-      /* Hide header and form side */
-      .header,
-      .right-content {
-        display: none !important;
-      }
-
-      @page {
-        size: A4 landscape;
-        margin: 5mm; /* can be adjusted up/down if needed */
-      }
-
-      .content-wrap {
-        margin: 0;
-        padding: 0;
-        max-width: 100%;
-      }
-      .left-content {
-        border: none;
-        padding: 0;
-      }
-      .labels-container {
-        gap: 5px; /* tighter spacing for print */
-      }
-      .label-box {
-        /* Slightly larger than before, but still smaller than screen */
-        font-size: 0.95rem;
-        line-height: 1.2;
-        /* Increased min-height a bit */
-        min-height: 200px;
-        padding: 8px;
-        box-shadow: none; /* remove shadow in print */
-      }
-      /* Keep all 4 labels on one A4 sheet */
-      .left-content h2 {
-        display: none;
-      }
-      .label-box h3 {
-        padding-bottom: 2px;
-        margin-bottom: 4px;
-      }
-      .to-box, .from-box {
-        padding: 6px 8px;
-        margin-bottom: 4px;
-      }
+    .btn:hover { background: var(--cream); }
+    .btn.primary { background: var(--maroon); color: #fff; }
+    .btn.primary:hover { background: #5f0000; }
+    .link {
+      border: 0;
+      background: none;
+      color: var(--maroon);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 4px;
     }
 
-    /********* RESPONSIVE *********/
-    @media (max-width: 800px) {
-      .main-container {
-        flex-direction: column;
-      }
-      .left-content, .right-content {
-        width: 100%;
-        min-width: auto;
-      }
-      .left-content {
-        order: 2; 
-      }
-      .right-content {
-        order: 1;
-      }
+    /* ---------- Screen: form and preview ---------- */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .tip { color: var(--muted); margin-bottom: 14px; }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 14px 16px 16px;
+      margin-bottom: 14px;
+    }
+    .card legend, .card summary { font-weight: 700; color: var(--maroon); }
+    .card summary { cursor: pointer; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; }
+    .card-head h2 { font-size: 1.05rem; color: var(--maroon); }
+    .card-head small { font-weight: 400; font-size: .9rem; color: var(--muted); }
+
+    .field { display: block; margin-top: 8px; }
+    .field span { display: block; font-weight: 600; font-size: .95rem; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #a8988c;
+      border-radius: 5px;
+      background: #fff;
+    }
+    .field textarea { display: block; resize: vertical; min-height: 92px; }
+    .pair { display: grid; grid-template-columns: 2fr 3fr; gap: 12px; }
+    .warn { color: #a32100; font-size: .92rem; margin-top: 6px; }
+    .warn:empty { display: none; }
+
+    .preview { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; }
+    .sheet-wrap {
+      width: 100%;
+      height: calc(209.8mm * var(--s, 1));
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    /* ---------- The sheet: A4 landscape, four A6 labels ---------- */
+    .sheet {
+      width: 297mm;
+      height: 209.8mm;
+      display: grid;
+      grid-template-columns: 148.5mm 148.5mm;
+      grid-template-rows: 104.9mm 104.9mm;
+      background: #fff;
+      transform: scale(var(--s, 1));
+      transform-origin: 0 0;
+      overflow: hidden;
+    }
+    .cell { position: relative; padding: 7mm; overflow: hidden; }
+    .cell:nth-child(odd)   { border-right: .25mm dashed #999; }
+    .cell:nth-child(-n+2)  { border-bottom: .25mm dashed #999; }
+
+    .label {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border: .6mm solid #000;
+      border-radius: 2mm;
+      color: #000;
+      background: #fff;
+      font-family: var(--sans);
+      overflow: hidden;
+    }
+    .tag { font-size: 9pt; font-weight: 700; line-height: 1; letter-spacing: .04em; }
+
+    .to { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 4mm 5mm 3.5mm; }
+    .to-text { flex: 1; min-height: 0; overflow: hidden; overflow-wrap: anywhere; }
+    .to-name { font-size: calc(20pt * var(--k, 1)); font-weight: 800; line-height: 1.2; margin-top: 1mm; }
+    .to-addr { font-size: calc(14pt * var(--k, 1)); font-weight: 500; line-height: 1.3; white-space: pre-line; }
+
+    .to-foot { display: flex; justify-content: space-between; gap: 4mm; padding-top: 2mm; }
+    .pin { display: flex; margin-top: 1.2mm; }
+    .pin b {
+      width: 8.5mm;
+      height: 10.5mm;
+      border: .4mm solid #000;
+      margin-right: -.4mm;
+      display: grid;
+      place-items: center;
+      font-size: 20pt;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .to-mob { text-align: right; }
+    .to-mob b { display: block; font-size: 20pt; font-weight: 800; line-height: 10.5mm; margin-top: 1.2mm; white-space: nowrap; }
+
+    .from {
+      display: flex;
+      align-items: center;
+      gap: 4mm;
+      padding: 2mm 5mm;
+      border-top: .6mm solid #000;
+    }
+    .logo { flex: none; width: 20mm; height: 20.2mm; overflow: hidden; }
+    .logo img { display: block; width: 30.1mm; margin: -5mm 0 0 -5.6mm; }
+    .from-text { flex: 1; min-width: 0; font-size: 10pt; line-height: 1.25; font-weight: 500; overflow-wrap: anywhere; }
+    .from-name { font-size: 11.5pt; font-weight: 700; margin-top: .8mm; }
+    .from-addr { white-space: pre-line; }
+
+    .empty .label { visibility: hidden; }
+    .empty::after {
+      content: attr(data-note);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font: 500 15pt var(--sans);
+      color: #8a7d76;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+      .preview { position: static; max-height: none; }
+      .bar { padding: 10px 16px; gap: 6px 8px; }
+      .bar .btn { padding: 8px 12px; }
+      .bar .status { order: 5; width: 100%; }
+      .bar h1 { margin-right: auto; font-size: 1.15rem; }
     }
 
     @media (max-width: 480px) {
-      .labels-container {
-        grid-template-columns: 1fr;
-      }
+      .bar h1 { width: 100%; }
+      .bar .btn { flex: 1; }
+    }
+
+    /* ---------- Print ---------- */
+    @page { size: A4 landscape; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .bar, .form, .no-print { display: none !important; }
+      .layout { display: block; max-width: none; padding: 0; margin: 0; }
+      .preview { position: static; max-height: none; overflow: visible; }
+      .sheet-wrap { width: 297mm; height: 209.8mm; margin: 0; break-after: page; break-inside: avoid; }
+      .sheet-wrap.last { break-after: auto; }
+      .sheet-wrap.blank { display: none; }
+      .sheet { transform: none; }
+      .empty::after { content: none; }
     }
   </style>
 </head>
 <body>
-  <div class="header">
-    <img src="assets/images/logo.png" alt="Logo">
-    <h1>Nirja Creative Corner</h1>
-  </div>
+  <header class="bar">
+    <h1>Shipping labels</h1>
+    <p class="status" id="status" aria-live="polite"></p>
+    <button class="btn" type="button" id="clearAll">Clear all</button>
+    <button class="btn primary" type="button" id="print">Print labels</button>
+  </header>
 
-  <div class="content-wrap">
-    <div class="main-container">
-      <!-- LEFT: LABELS -->
-      <div class="left-content">
-        <h2>Courier Labels (Preview)</h2>
-        <div class="labels-container">
-          <!-- Label 1 -->
-          <div class="label-box">
-            <div class="to-box">
-              <h3>To:</h3>
-              <p id="preview1"></p>
-            </div>
-            <div class="spacer"></div>
-            <div class="from-box">
-              <h3>From:</h3>
-              <p>
-                Nirja Creative Corner<br/>
-                Flat No. 401, Swami Chhaya,<br/>
-                Nachane Road, Ratnagiri,<br/>
-                Maharashtra, India.<br/>
-                PIN code: 415612<br/>
-                Mobile: 8898323336
-              </p>
-            </div>
-          </div>
-          <!-- Label 2 -->
-          <div class="label-box">
-            <div class="to-box">
-              <h3>To:</h3>
-              <p id="preview2"></p>
-            </div>
-            <div class="spacer"></div>
-            <div class="from-box">
-              <h3>From:</h3>
-              <p>
-                Nirja Creative Corner<br/>
-                Flat No. 401, Swami Chhaya,<br/>
-                Nachane Road, Ratnagiri,<br/>
-                Maharashtra, India.<br/>
-                PIN code: 415612<br/>
-                Mobile: 8898323336
-              </p>
-            </div>
-          </div>
-          <!-- Label 3 -->
-          <div class="label-box">
-            <div class="to-box">
-              <h3>To:</h3>
-              <p id="preview3"></p>
-            </div>
-            <div class="spacer"></div>
-            <div class="from-box">
-              <h3>From:</h3>
-              <p>
-                Nirja Creative Corner<br/>
-                Flat No. 401, Swami Chhaya,<br/>
-                Nachane Road, Ratnagiri,<br/>
-                Maharashtra, India.<br/>
-                PIN code: 415612<br/>
-                Mobile: 8898323336
-              </p>
-            </div>
-          </div>
-          <!-- Label 4 -->
-          <div class="label-box">
-            <div class="to-box">
-              <h3>To:</h3>
-              <p id="preview4"></p>
-            </div>
-            <div class="spacer"></div>
-            <div class="from-box">
-              <h3>From:</h3>
-              <p>
-                Nirja Creative Corner<br/>
-                Flat No. 401, Swami Chhaya,<br/>
-                Nachane Road, Ratnagiri,<br/>
-                Maharashtra, India.<br/>
-                PIN code: 415612<br/>
-                Mobile: 8898323336
-              </p>
-            </div>
-          </div>
+  <main class="layout">
+    <form class="form" autocomplete="off" onsubmit="return false">
+      <p class="tip">Paste the customer's full address into the Address box. The name, PIN code and mobile number move to their own boxes.</p>
+      <div id="cards"></div>
+      <p style="margin-bottom:14px"><button class="btn" type="button" id="addSheet">Add 4 more labels</button></p>
+      <details class="card" id="sender">
+        <summary>From address</summary>
+        <label class="field"><span>Name</span><input id="sName"></label>
+        <label class="field"><span>Address</span><textarea id="sAddr" rows="3"></textarea></label>
+        <div class="pair">
+          <label class="field"><span>PIN code</span><input id="sPin" inputmode="numeric" maxlength="7"></label>
+          <label class="field"><span>Mobile</span><input id="sMob" inputmode="tel"></label>
         </div>
-      </div>
-      <!-- RIGHT: FORM -->
-      <div class="right-content">
-        <h2>Enter Customer Details</h2>
-
-        <!-- Label 1 -->
-        <div class="label-block">
-          <h3>Label 1</h3>
-          <div class="form-row">
-            <label for="l1name">Name</label>
-            <input type="text" id="l1name" placeholder="Receiver Name" />
-          </div>
-          <div class="form-row">
-            <label for="l1addr">Address</label>
-            <input type="text" id="l1addr" placeholder="Receiver Address" />
-          </div>
-          <div class="form-row">
-            <label for="l1mob">Mobile</label>
-            <input type="text" id="l1mob" placeholder="Receiver Mobile" />
-          </div>
-        </div>
-
-        <!-- Label 2 -->
-        <div class="label-block">
-          <h3>Label 2</h3>
-          <div class="form-row">
-            <label for="l2name">Name</label>
-            <input type="text" id="l2name" placeholder="Receiver Name" />
-          </div>
-          <div class="form-row">
-            <label for="l2addr">Address</label>
-            <input type="text" id="l2addr" placeholder="Receiver Address" />
-          </div>
-          <div class="form-row">
-            <label for="l2mob">Mobile</label>
-            <input type="text" id="l2mob" placeholder="Receiver Mobile" />
-          </div>
-        </div>
-
-        <!-- Label 3 -->
-        <div class="label-block">
-          <h3>Label 3</h3>
-          <div class="form-row">
-            <label for="l3name">Name</label>
-            <input type="text" id="l3name" placeholder="Receiver Name" />
-          </div>
-          <div class="form-row">
-            <label for="l3addr">Address</label>
-            <input type="text" id="l3addr" placeholder="Receiver Address" />
-          </div>
-          <div class="form-row">
-            <label for="l3mob">Mobile</label>
-            <input type="text" id="l3mob" placeholder="Receiver Mobile" />
-          </div>
-        </div>
-
-        <!-- Label 4 -->
-        <div class="label-block">
-          <h3>Label 4</h3>
-          <div class="form-row">
-            <label for="l4name">Name</label>
-            <input type="text" id="l4name" placeholder="Receiver Name" />
-          </div>
-          <div class="form-row">
-            <label for="l4addr">Address</label>
-            <input type="text" id="l4addr" placeholder="Receiver Address" />
-          </div>
-          <div class="form-row">
-            <label for="l4mob">Mobile</label>
-            <input type="text" id="l4mob" placeholder="Receiver Mobile" />
-          </div>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn" onclick="updateLabels()">Update Labels</button>
-          <button class="btn" onclick="window.print()">Print Labels</button>
-        </div>
-      </div>
-    </div>
-  </div>
+        <p style="margin-top:8px"><small>Changes are saved on this device.</small>
+          <button class="link" type="button" id="resetSender">Use original address</button></p>
+      </details>
+    </form>
+    <section class="preview" id="preview" aria-label="Print preview"></section>
+  </main>
 
   <script>
-    function updateLabels() {
-      // Gather input
-      const l1 = {
-        name: document.getElementById('l1name').value,
-        addr: document.getElementById('l1addr').value,
-        mob:  document.getElementById('l1mob').value
-      };
-      const l2 = {
-        name: document.getElementById('l2name').value,
-        addr: document.getElementById('l2addr').value,
-        mob:  document.getElementById('l2mob').value
-      };
-      const l3 = {
-        name: document.getElementById('l3name').value,
-        addr: document.getElementById('l3addr').value,
-        mob:  document.getElementById('l3mob').value
-      };
-      const l4 = {
-        name: document.getElementById('l4name').value,
-        addr: document.getElementById('l4addr').value,
-        mob:  document.getElementById('l4mob').value
-      };
+    // The shop's own address. Change it here to change it for every device.
+    const SENDER = {
+      name: 'Nirja Creative Corner',
+      addr: 'Flat No. 401, Swami Chhaya,\nNachane Road, Ratnagiri,\nMaharashtra, India.',
+      pin: '415612',
+      mob: '8898323336'
+    };
+    const PER_SHEET = 4, MAX_LABELS = 40, MAX_SCALE = 1.2, MIN_SCALE = 0.6;
+    const PLACES = ['top left', 'top right', 'bottom left', 'bottom right'];
+    const FIELDS = ['name', 'addr', 'pin', 'mob'];
+    const $ = id => document.getElementById(id);
 
-      function buildTo({ name, addr, mob }) {
-        let text = '';
-        if (name) text += name + '<br/>';
-        if (addr) text += addr + '<br/>';
-        if (mob)  text += 'Mobile: ' + mob;
-        return text;
+    /* ---------- Saving: customers until the tab closes, sender on this device ---------- */
+    const store = {
+      get(area, key) { try { return JSON.parse(window[area].getItem(key)); } catch { return null; } },
+      set(area, key, value) {
+        try { value === null ? window[area].removeItem(key) : window[area].setItem(key, JSON.stringify(value)); } catch {}
       }
+    };
+    const blank = () => ({ name: '', addr: '', pin: '', mob: '' });
+    let labels = store.get('sessionStorage', 'ncc-labels');
+    if (!Array.isArray(labels) || !labels.length) labels = Array.from({ length: PER_SHEET }, blank);
+    let sender = { ...SENDER, ...store.get('localStorage', 'ncc-sender') };
 
-      // Update label previews
-      document.getElementById('preview1').innerHTML = buildTo(l1);
-      document.getElementById('preview2').innerHTML = buildTo(l2);
-      document.getElementById('preview3').innerHTML = buildTo(l3);
-      document.getElementById('preview4').innerHTML = buildTo(l4);
+    /* ---------- Text helpers ---------- */
+    const latinDigits = s => s.replace(/[०-९]/g, d => d.charCodeAt(0) - 0x966);
+    const digits = s => latinDigits(s).replace(/\D/g, '');
+    const isFilled = l => FIELDS.some(f => l[f].trim());
+    function mobile10(s) {
+      const d = digits(s);
+      if (d.length === 12 && d.startsWith('91')) return d.slice(2);
+      if (d.length === 11 && d.startsWith('0')) return d.slice(1);
+      return d;
+    }
+    function showMobile(s) {
+      const d = mobile10(s);
+      return d.length === 10 ? d.slice(0, 5) + ' ' + d.slice(5) : s.trim();
+    }
+
+    // Take a value out of the address and tidy the punctuation left behind.
+    function cutOut(text, match) {
+      const mark = '\u0000';
+      return (text.slice(0, match.index) + mark + text.slice(match.index + match[0].length))
+        .split('\n')
+        .map(line => !line.includes(mark) ? line : line
+          .replace(/[\s,;:(\-–]*\u0000[\s;:)\-–.]*(?=(.?))/, (m, next, at) =>
+            at === 0 ? '' : !next || next === ',' ? '' : next === '/' ? ' ' : ', ')
+          .replace(/^[\s,]+/, ''))
+        .filter(line => line.trim())
+        .join('\n');
+    }
+
+    const MOBILE = /(?:(?:mobile|mob|phone|ph|contact|cell|whatsapp|मोबाईल|मोबाइल|मो)\.?\s*(?:number|no|नं)?\.?\s*[:\-–]?\s*)?(?<!\d)(?:\+?91[\s-]*|0)?[6-9]\d{4}[\s-]?\d{5}(?!\d)/i;
+    const PIN = /(?:(?:pin|postal|zip|पिन)\s*-?\s*(?:code|कोड)?\s*(?:number|no)?\.?\s*[:\-–]?\s*)?(?<!\d)[1-9]\d{2}\s?\d{3}(?!\d)/gi;
+    const PLACE_WORD = /\b(flat|room|house|plot|shop|floor|wing|bldg|building|apartment|apt|society|soc|chs|tower|heights|residency|road|rd|street|lane|nagar|colony|chawl|near|opp|opposite|at|post|po|village|taluka|tal|dist)\b/i;
+
+    function sortAddress(label, { pasted, replaceAll }) {
+      let text = label.addr.replace(/\r/g, '');
+      const mob = MOBILE.exec(text);
+      if (mob && (replaceAll || !label.mob.trim())) {
+        label.mob = mobile10(mob[0]);
+        text = cutOut(text, mob);
+      }
+      const pin = [...text.matchAll(PIN)].pop();
+      if (pin && (replaceAll || !label.pin.trim())) {
+        label.pin = digits(pin[0]);
+        text = cutOut(text, pin);
+      }
+      if (pasted) {
+        const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+        const lead = /^(to|name|नाव)\s*[:\-–,]*\s*/i;
+        if (lines.length > 1 && /^to\s*[:,\-–]*$/i.test(lines[0])) lines.shift();
+        const first = (lines[0] || '').replace(lead, '').replace(/,$/, '');
+        if (lines.length > 1 && (replaceAll || !label.name.trim()) &&
+            first && first.length <= 50 && !/[\d,०-९]/.test(first) && !PLACE_WORD.test(first)) {
+          label.name = first;
+          lines.shift();
+        }
+        lines[0] = (lines[0] || '').replace(/^(address|add|पत्ता)\s*[:\-–]+\s*/i, '');
+        text = lines.filter(Boolean).join('\n');
+      }
+      label.addr = text;
+    }
+
+    /* ---------- Build the form and the sheets ---------- */
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function build() {
+      $('cards').innerHTML = labels.map((_, i) => `
+        <section class="card" data-i="${i}">
+          <div class="card-head">
+            <h2>Label ${i + 1} <small>${labels.length > PER_SHEET ? 'sheet ' + (Math.floor(i / PER_SHEET) + 1) + ', ' : ''}${PLACES[i % PER_SHEET]}</small></h2>
+            <button class="link" type="button" data-clear aria-label="Clear label ${i + 1}">Clear</button>
+          </div>
+          <label class="field"><span>Name</span><input data-f="name"></label>
+          <label class="field"><span>Address</span><textarea data-f="addr" rows="3"></textarea></label>
+          <div class="pair">
+            <label class="field"><span>PIN code</span><input data-f="pin" inputmode="numeric" maxlength="7"></label>
+            <label class="field"><span>Mobile</span><input data-f="mob" inputmode="tel"></label>
+          </div>
+          <p class="warn" aria-live="polite"></p>
+        </section>`).join('');
+
+      const preview = $('preview');
+      preview.textContent = '';
+      for (let s = 0; s < labels.length; s += PER_SHEET) {
+        const wrap = el('div', 'sheet-wrap'), sheet = el('div', 'sheet');
+        for (let i = s; i < s + PER_SHEET; i++) {
+          const cell = el('div', 'cell');
+          cell.id = 'cell' + i;
+          cell.dataset.note = `Label ${i + 1} is empty and won't print`;
+          sheet.append(cell);
+        }
+        wrap.append(sheet);
+        preview.append(wrap);
+      }
+      labels.forEach((_, i) => fillInputs(i));
+      scaleSheets();
+      renderAll();
+    }
+
+    const card = i => $('cards').querySelector(`[data-i="${i}"]`);
+    function fillInputs(i) {
+      FIELDS.forEach(f => { card(i).querySelector(`[data-f="${f}"]`).value = labels[i][f]; });
+    }
+
+    /* ---------- Draw one label ---------- */
+    function render(i) {
+      const l = labels[i], cell = $('cell' + i), filled = isFilled(l);
+      cell.classList.toggle('empty', !filled);
+      cell.textContent = '';
+      cell.classList.remove('too-long');
+      if (!filled) { card(i).querySelector('.warn').textContent = ''; return; }
+
+      const label = el('article', 'label'), to = el('div', 'to'), text = el('div', 'to-text');
+      text.append(el('p', 'tag', 'TO'), el('p', 'to-name', l.name.trim()), el('p', 'to-addr', l.addr.trim()));
+
+      const foot = el('div', 'to-foot'), pinBox = el('div'), boxes = el('div', 'pin');
+      const pin = digits(l.pin).slice(0, 6).padEnd(6);
+      for (const d of pin) boxes.append(el('b', '', d.trim()));
+      pinBox.append(el('p', 'tag', 'PIN CODE'), boxes);
+      foot.append(pinBox);
+      if (l.mob.trim()) {
+        const mob = el('div', 'to-mob');
+        mob.append(el('p', 'tag', 'MOBILE'), el('b', '', showMobile(l.mob)));
+        foot.append(mob);
+      }
+      to.append(text, foot);
+
+      const from = el('div', 'from'), logo = el('div', 'logo'), img = el('img'), ft = el('div', 'from-text');
+      img.src = 'assets/images/logo.png';
+      img.alt = '';
+      logo.append(img);
+      ft.append(el('p', 'tag', 'FROM'), el('p', 'from-name', sender.name.trim()), el('p', 'from-addr', sender.addr.trim()));
+      const last = [sender.pin.trim() && 'PIN code: ' + sender.pin.trim(), sender.mob.trim() && 'Mobile: ' + showMobile(sender.mob)];
+      ft.append(el('p', '', last.filter(Boolean).join('   |   ')));
+      from.append(logo, ft);
+      label.append(to, from);
+      cell.append(label);
+
+      // Start large and shrink the customer's text only as far as needed to fit.
+      let k = MAX_SCALE;
+      text.style.setProperty('--k', k);
+      const tooBig = () => text.scrollHeight > text.clientHeight + 1;
+      while (tooBig() && k > MIN_SCALE) { k = Math.max(MIN_SCALE, k - 0.03); text.style.setProperty('--k', k); }
+
+      const warn = [];
+      cell.classList.toggle('too-long', tooBig());
+      if (tooBig()) warn.push('This address is too long to fit. Please shorten it.');
+      if (!l.name.trim()) warn.push('Name is missing.');
+      if (!l.addr.trim()) warn.push('Address is missing.');
+      if (digits(l.pin).length !== 6) warn.push(l.pin.trim() ? 'PIN code should have 6 digits.' : 'PIN code is missing.');
+      if (l.mob.trim() && mobile10(l.mob).length !== 10) warn.push('Mobile number should have 10 digits.');
+      card(i).querySelector('.warn').textContent = warn.join(' ');
+    }
+
+    function refresh() {
+      const wraps = [...document.querySelectorAll('.sheet-wrap')];
+      const used = wraps.filter((w, s) => {
+        const any = labels.slice(s * PER_SHEET, (s + 1) * PER_SHEET).some(isFilled);
+        w.classList.toggle('blank', !any);
+        w.classList.remove('last');
+        return any;
+      });
+      if (used.length) used[used.length - 1].classList.add('last');
+      const n = labels.filter(isFilled).length;
+      $('status').textContent = n ? `${n} label${n > 1 ? 's' : ''} ready on ${used.length} A4 sheet${used.length > 1 ? 's' : ''}` : 'Fill in a label to print it';
+      store.set('sessionStorage', 'ncc-labels', labels);
+    }
+    function renderAll() { labels.forEach((_, i) => render(i)); refresh(); }
+
+    function scaleSheets() {
+      const sheet = document.querySelector('.sheet');
+      const room = $('preview').clientWidth;
+      if (room) $('preview').style.setProperty('--s', Math.min(1, room / sheet.offsetWidth));
+    }
+
+    /* ---------- Events ---------- */
+    const at = e => { const c = e.target.closest('[data-i]'); return c ? +c.dataset.i : -1; };
+
+    $('cards').addEventListener('input', e => {
+      const i = at(e), f = e.target.dataset.f;
+      if (i < 0 || !f) return;
+      labels[i][f] = e.target.value;
+      if (e.target.dataset.pasted) {
+        sortAddress(labels[i], { pasted: true, replaceAll: e.target.dataset.pasted === 'all' });
+        delete e.target.dataset.pasted;
+        fillInputs(i);
+      }
+      render(i);
+      refresh();
+    });
+    $('cards').addEventListener('paste', e => {
+      const t = e.target;
+      if (t.dataset.f !== 'addr') return;
+      t.dataset.pasted = t.value && t.selectionStart === 0 && t.selectionEnd === t.value.length ? 'all' : 'part';
+    });
+    $('cards').addEventListener('change', e => {
+      const i = at(e), f = e.target.dataset.f;
+      if (i < 0 || !f) return;
+      if (f === 'addr') sortAddress(labels[i], { pasted: false, replaceAll: false });
+      if (f === 'pin' && digits(labels[i].pin).length === 6) labels[i].pin = digits(labels[i].pin);
+      fillInputs(i);
+      render(i);
+      refresh();
+    });
+    $('cards').addEventListener('click', e => {
+      if (!e.target.matches('[data-clear]')) return;
+      const i = at(e);
+      labels[i] = blank();
+      fillInputs(i);
+      render(i);
+      refresh();
+      card(i).querySelector('input').focus();
+    });
+
+    $('addSheet').addEventListener('click', () => {
+      if (labels.length >= MAX_LABELS) { $('status').textContent = `You can print up to ${MAX_LABELS} labels at a time`; return; }
+      const first = labels.length;
+      labels.push(...Array.from({ length: PER_SHEET }, blank));
+      build();
+      card(first).querySelector('input').focus();
+    });
+    $('clearAll').addEventListener('click', () => {
+      if (labels.some(isFilled) && !confirm('Clear all customer details?')) return;
+      labels = Array.from({ length: PER_SHEET }, blank);
+      build();
+    });
+    $('print').addEventListener('click', () => {
+      if (!labels.some(isFilled)) { card(0).querySelector('input').focus(); return; }
+      const long = labels.findIndex((_, i) => $('cell' + i).classList.contains('too-long'));
+      if (long >= 0) {
+        $('status').textContent = `Label ${long + 1}: the address is too long to fit. Shorten it, then print.`;
+        card(long).querySelector('textarea').focus();
+        return;
+      }
+      window.print();
+    });
+
+    const senderInputs = { name: 'sName', addr: 'sAddr', pin: 'sPin', mob: 'sMob' };
+    const fillSender = () => FIELDS.forEach(f => { $(senderInputs[f]).value = sender[f]; });
+    $('sender').addEventListener('input', () => {
+      FIELDS.forEach(f => { sender[f] = $(senderInputs[f]).value; });
+      const same = FIELDS.every(f => sender[f] === SENDER[f]);
+      store.set('localStorage', 'ncc-sender', same ? null : sender);
+      renderAll();
+    });
+    $('resetSender').addEventListener('click', () => {
+      sender = { ...SENDER };
+      store.set('localStorage', 'ncc-sender', null);
+      fillSender();
+      renderAll();
+    });
+
+    window.addEventListener('resize', scaleSheets);
+    fillSender();
+    build();
+    // Measure again once the label font has loaded.
+    if (document.fonts) {
+      document.fonts.ready.then(renderAll);
+      document.fonts.addEventListener('loadingdone', renderAll);
     }
   </script>
 </body>
